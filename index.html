@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>From Khushi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #fff1c1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 35px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 360px;
+  position: relative;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+h1 {
+  color: #ff5c8a;
+  margin-bottom: 25px;
+  animation: fadeIn 2s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff5c8a;
+  color: white;
+}
+
+.ofcourse {
+  background: #ffe3ea;
+  color: #ff5c8a;
+  position: absolute;
+  left: 20px;
+  top: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Do you love me? 💕</h1>
+
+  <button class="yes" onclick="yesClick()">Yes</button>
+  <button class="ofcourse" id="moveBtn">Of course</button>
+</div>
+
+<script>
+const btn = document.getElementById("moveBtn");
+const card = document.querySelector(".card");
+
+function randomMove() {
+  const maxX = card.clientWidth - btn.offsetWidth;
+  const maxY = card.clientHeight - btn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+setInterval(randomMove, 900);
+
+function yesClick() {
+  document.body.innerHTML = `
+  <div style="
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg, #ff9a9e, #fad0c4);
+    color:white;
+    text-align:center;
+    padding:20px;
+  ">
+    <h1 style="animation: pop 1s;">I love you too ❤️</h1>
+    <p style="font-size:18px;">You are our world.</p>
+    <div style="font-size:50px; animation: pulse 2s infinite;">❤️</div>
+  </div>
+
+  <style>
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    @keyframes pop {
+      from { transform: scale(0); }
+      to { transform: scale(1); }
+    }
+  </style>
+  `;
+}
+</script>
+
+</body>
+</html>
